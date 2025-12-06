@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio Frontend Júnior</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      color: #aaa;
+      font-size: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1100px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #333;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00e1ff;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: #00e1ff;
+    }
+
+    .card p {
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .modal-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal {
+      background: #1c1c1c;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      text-align: center;
+      border: 1px solid #00e1ff;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #00e1ff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portfólio Frontend Júnior</h1>
+    <p class="subtitle">Projetos, habilidades e informações organizadas em blocos interativos</p>
+  </header>
+
+  <section class="grid">
+    <div class="card" onclick="openModal('Sobre Mim', 'Sou estudante de Análise e Desenvolvimento de Sistemas, apaixonado por tecnologia e por constante evolução. Tenho dedicação e proatividade no aprendizado de novas ferramentas e linguagens, além de facilidade em trabalhar em equipe e boa comunicação. Estou em busca da primeira experiência na área, com foco em aplicar meus conhecimentos, contribuir com a equipe e crescer profissionalmente')">
+      <h2>👨‍💻 Sobre Mim</h2>
+      <p>Conheça minha trajetória e meus objetivos.</p>
+    </div>
+
+    <div class="card" onclick="openModal('Habilidades', 'HTML, CSS, JavaScript, React, Git, UI/UX básico, responsividade e acessibilidade.')">
+      <h2>⚡ Habilidades</h2>
+      <p>Minhas principais competências técnicas.</p>
+    </div>
+
+    <div class="card" onclick="openModal('Projetos', 'Aqui você pode colocar seus principais projetos com links para GitHub ou demos online.')">
+      <h2>📁 Projetos</h2>
+      <p>Veja o que já desenvolvi.</p>
+    </div>
+
+    <div class="card" onclick="openModal('Contato', 'E-mail: hugomattus@gmail.com | LinkedIn: https://www.linkedin.com/in/hugo-matos-244825a1/')">
+      <h2>📞 Contato</h2>
+      <p>Vamos conversar!</p>
+    </div>
+  </section>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal" id="modal">
+      <h2 id="modal-title"></h2>
+      <p id="modal-content"></p>
+      <button onclick="closeModal()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, content) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-content').textContent = content;
+      document.getElementById('modal-bg').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-bg').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
